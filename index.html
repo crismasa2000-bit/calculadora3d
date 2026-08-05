@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Producción 3D</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Costo de Producción 3D</h1>
+
+    <div class="card">
+        <h2>Datos del Lote</h2>
+        <label>Tiempo total (horas): <input id="tiempoHoras" type="number" value="22.55"></label>
+        <label>Cantidad de figuras: <input id="cantidadFiguras" type="number" value="27"></label>
+    </div>
+
+    <div class="card">
+        <h2>Material</h2>
+        <label>Filamento consumido (g): <input id="filamentoTotal" type="number" value="306"></label>
+        <label>Costo por kg de filamento (USD): <input id="costoFilamento" type="number" value="19"></label>
+    </div>
+
+    <div class="card">
+        <h2>Purgas</h2>
+        <label>Purgas totales (g): <input id="purgas" type="number" value="66"></label>
+    </div>
+
+    <div class="card">
+        <h2>Electricidad</h2>
+        <label>Consumo máquina (W): <input id="consumoW" type="number" value="95"></label>
+        <label>Costo kWh (USD): <input id="costoKwh" type="number" value="0.05"></label>
+    </div>
+
+    <div class="card">
+        <h2>Insumos extra</h2>
+        <label>Costo extra por figura (USD): <input id="insumos" type="number" value="0"></label>
+    </div>
+
+    <div class="card">
+        <h2>Máquina</h2>
+        <label>Vida útil (horas): <input id="vidaUtil" type="number" value="2000"></label>
+        <label>Costo refacciones (USD): <input id="refacciones" type="number" value="100"></label>
+    </div>
+
+    <div class="card">
+        <h2>Margen de error (%)</h2>
+        <label><input id="margen" type="number" value="10"></label>
+    </div>
+
+    <button onclick="calcular()">Calcular costo por figura</button>
+
+    <div id="resultado" class="resultado"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
