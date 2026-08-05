@@ -10,46 +10,191 @@
 <div class="container">
     <h1>Calculadora de Costo de Producción 3D</h1>
 
+    <p class="intro">
+        Esta calculadora permite calcular el costo de producción de figuras impresas en 3D
+        en modo <strong>pieza individual</strong> o <strong>lote</strong>, aplicar multiplicadores
+        de ganancia (por número o porcentaje), considerar comisiones de plataformas de venta,
+        elegir impresora, moneda y guardar hasta 12 configuraciones de productos.
+    </p>
+
     <div class="card">
-        <h2>Datos del Lote</h2>
-        <label>Tiempo total (horas): <input id="tiempoHoras" type="number" value="22.55"></label>
-        <label>Cantidad de figuras: <input id="cantidadFiguras" type="number" value="27"></label>
+        <h2>Modo de cálculo</h2>
+        <label>
+            <input type="radio" name="modo" value="unidad" checked>
+            Pieza individual
+        </label>
+        <label>
+            <input type="radio" name="modo" value="lote">
+            Lote
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>Moneda</h2>
+        <label>Moneda:
+            <select id="moneda">
+                <option value="USD">USD (Dólar)</option>
+                <option value="MXN">MXN (Peso mexicano)</option>
+                <option value="EUR">EUR (Euro)</option>
+                <option value="ARS">ARS (Peso argentino)</option>
+            </select>
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>Tiempo de impresión</h2>
+        <div id="tiempo-lote">
+            <h3>Lote</h3>
+            <label>Horas del lote:
+                <input id="tiempoHorasLote" type="number" min="0" value="22">
+            </label>
+            <label>Minutos del lote:
+                <input id="tiempoMinLote" type="number" min="0" max="59" value="33">
+            </label>
+            <label>Cantidad de figuras en el lote:
+                <input id="cantidadFigurasLote" type="number" min="1" value="27">
+            </label>
+        </div>
+
+        <div id="tiempo-unidad" class="hidden">
+            <h3>Pieza individual</h3>
+            <label>Horas por pieza:
+                <input id="tiempoHorasUnidad" type="number" min="0" value="2">
+            </label>
+            <label>Minutos por pieza:
+                <input id="tiempoMinUnidad" type="number" min="0" max="59" value="30">
+            </label>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Impresora</h2>
+        <label>Selecciona impresora:
+            <select id="impresora">
+                <option value="custom">Personalizada</option>
+                <option value="ender3">Creality Ender-3 (270 W)</option>
+                <option value="a1mini">Bambu Lab A1 Mini (150 W)</option>
+                <option value="kobra2neo">Anycubic Kobra 2 Neo (400 W)</option>
+                <option value="neptune4pro">Elegoo Neptune 4 Pro (310 W)</option>
+                <option value="prusaMK3S">Original Prusa i3 MK3S+ (120 W máx.)</option>
+                <option value="k1max">Creality K1 Max (1000 W)</option>
+                <option value="qidiPlus4">QIDI Plus4 (850 W)</option>
+            </select>
+        </label>
+        <label>Consumo máquina (W) personalizado:
+            <input id="consumoW" type="number" min="1" value="95">
+        </label>
+        <label>Costo kWh (<span id="moneda-kwh">USD</span>):
+            <input id="costoKwh" type="number" min="0" step="0.0001" value="0.05">
+        </label>
     </div>
 
     <div class="card">
         <h2>Material</h2>
-        <label>Filamento consumido (g): <input id="filamentoTotal" type="number" value="306"></label>
-        <label>Costo por kg de filamento (USD): <input id="costoFilamento" type="number" value="19"></label>
-    </div>
+        <div id="material-lote">
+            <h3>Lote</h3>
+            <label>Filamento consumido por figuras (g):
+                <input id="filamentoTotalLote" type="number" min="0" value="306">
+            </label>
+            <label>Purgas totales del lote (g):
+                <input id="purgasLote" type="number" min="0" value="66">
+            </label>
+        </div>
 
-    <div class="card">
-        <h2>Purgas</h2>
-        <label>Purgas totales (g): <input id="purgas" type="number" value="66"></label>
-    </div>
+        <div id="material-unidad" class="hidden">
+            <h3>Pieza individual</h3>
+            <label>Filamento por pieza (g):
+                <input id="filamentoUnidad" type="number" min="0" value="12">
+            </label>
+            <label>Purgas por pieza (g):
+                <input id="purgasUnidad" type="number" min="0" value="2">
+            </label>
+        </div>
 
-    <div class="card">
-        <h2>Electricidad</h2>
-        <label>Consumo máquina (W): <input id="consumoW" type="number" value="95"></label>
-        <label>Costo kWh (USD): <input id="costoKwh" type="number" value="0.05"></label>
-    </div>
-
-    <div class="card">
-        <h2>Insumos extra</h2>
-        <label>Costo extra por figura (USD): <input id="insumos" type="number" value="0"></label>
+        <label>Costo por kg de filamento (<span id="moneda-filamento">USD</span>):
+            <input id="costoFilamento" type="number" min="0" step="0.0001" value="19">
+        </label>
     </div>
 
     <div class="card">
         <h2>Máquina</h2>
-        <label>Vida útil (horas): <input id="vidaUtil" type="number" value="2000"></label>
-        <label>Costo refacciones (USD): <input id="refacciones" type="number" value="100"></label>
+        <label>Vida útil (horas):
+            <input id="vidaUtil" type="number" min="1" value="2000">
+        </label>
+        <label>Costo refacciones (<span id="moneda-refacciones">USD</span>):
+            <input id="refacciones" type="number" min="0" step="0.0001" value="100">
+        </label>
     </div>
 
     <div class="card">
-        <h2>Margen de error (%)</h2>
-        <label><input id="margen" type="number" value="10"></label>
+        <h2>Insumos extra</h2>
+        <label>Costo extra por figura (<span id="moneda-insumos">USD</span>):
+            <input id="insumos" type="number" min="0" step="0.0001" value="0">
+        </label>
     </div>
 
-    <button onclick="calcular()">Calcular costo por figura</button>
+    <div class="card">
+        <h2>Margen de error</h2>
+        <label>Margen de error (%):
+            <input id="margen" type="number" min="0" max="300" value="10">
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>Ganancia</h2>
+        <label>
+            <input type="radio" name="modoGanancia" value="multiplicador" checked>
+            Multiplicador numérico
+        </label>
+        <label>
+            <input type="radio" name="modoGanancia" value="porcentaje">
+            Porcentaje de ganancia
+        </label>
+
+        <div id="ganancia-multiplicador">
+            <label>Multiplicador (x):
+                <input id="multiplicador" type="number" min="2" max="99" value="3">
+            </label>
+            <p id="descripcionMultiplicador" class="hint"></p>
+        </div>
+
+        <div id="ganancia-porcentaje" class="hidden">
+            <label>Porcentaje de ganancia (%):
+                <input id="porcentajeGanancia" type="number" min="10" max="300" value="30">
+            </label>
+            <p id="descripcionPorcentaje" class="hint"></p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Comisión de plataforma / tienda</h2>
+        <label>Porcentaje de comisión plataforma (%):
+            <input id="comisionPlataforma" type="number" min="0" max="100" value="0">
+        </label>
+        <label>Costo fijo mensual tienda (<span id="moneda-tienda">USD</span>) (opcional):
+            <input id="costoTiendaMensual" type="number" min="0" step="0.0001" value="0">
+        </label>
+        <label>Ventas estimadas al mes (para prorratear tienda):
+            <input id="ventasMensuales" type="number" min="1" value="1">
+        </label>
+    </div>
+
+    <div class="card">
+        <h2>Configuraciones guardadas (hasta 12)</h2>
+        <label>Nombre de configuración:
+            <input id="nombreConfig" type="text" placeholder="Ej: Figura Goku 20cm">
+        </label>
+        <button id="guardarConfig">Guardar configuración</button>
+        <label>Seleccionar configuración:
+            <select id="listaConfigs">
+                <option value="">(Ninguna)</option>
+            </select>
+        </label>
+        <button id="cargarConfig">Cargar</button>
+        <button id="borrarConfig">Borrar</button>
+    </div>
+
+    <button id="btnCalcular">Calcular costo por figura</button>
 
     <div id="resultado" class="resultado"></div>
 </div>
